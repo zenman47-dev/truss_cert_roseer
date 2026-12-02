@@ -114,6 +114,7 @@ export default class TrussRosterWebPart extends BaseClientSideWebPart<ITrussRost
 
 
   public render(): void {
+ const webPart = this;
  const countsBySkillTitle: { [skillTitle: string]: number } = {}; // ✅ GLOBAL SCOPE for this render
  const normalize = (s: string | number | null | undefined): string =>
   String(s ?? '').replace(/^0+/, '').trim().toLowerCase();
@@ -294,7 +295,7 @@ const assigned = (skills.filter(skill => normalize(skill.Code) === normalize(aSk
 
 
 //
-$.get( "https://parrco.sharepoint.com/sites/TrainingDev/_api/web/lists/getbytitle('Truss_BudgetedActual')/items?$filter=field_1 eq '" + sanitizedValue + "'", function( data20: SharePointListResponse ) {
+$.get( "https://parrco.sharepoint.com/sites/TrainingDev/_api/web/lists/getbytitle('Truss_BudgetedActual')/items?$filter=field_1 eq '" + sanitizedValue + "'", ( data20: SharePointListResponse ) => {
 const BgtAct = data20.value;  
 console.log( "BudgetedActual Data:", BgtAct ) 
 
@@ -333,7 +334,7 @@ bodyrow += "<td> Proficiency Lvl 1 </td>";
 bodyrow += "<td colspan=2> <strong>Budgeted Actual</strong> </td>";
 
 $.each(CleanedSkillsData, function(index: number, skills2: ICleanedSkillData) {
-  const matchingBudgets = BgtAct.filter((Budget: { field_3: string; }) =>
+  const matchingBudgets = BgtAct.filter((Budget: SharePointItem) =>
    normalize(Budget.field_3) === skills2.CleanTitle
   );
 
@@ -361,7 +362,7 @@ bodyrow  += "<tr>";
 bodyrow  += "<td class='table-success'> Proficiency Lvl 2 </td>";
 bodyrow  += "<td colspan=2> <strong>Actual + Support Training Goal</strong> </td>";
 $.each(CleanedSkillsData, function(index: number, skills3: ICleanedSkillData) {
-  const matchingGoals = BgtAct.filter((goal: { field_3: string;}) =>
+  const matchingGoals = BgtAct.filter((goal: SharePointItem) =>
     String(goal.field_3 || '').replace(/^0+/, '').trim().toLowerCase() === skills3.CleanTitle
   );
 
@@ -401,7 +402,7 @@ bodyrow  += "<tr>";
 bodyrow  += "<td></td>";
 bodyrow  += "<td colspan=2> <strong>Varience</strong> </td>";
 $.each(CleanedSkillsData, function(index: number, aSkill: ICleanedSkillData) {
-  const matchingGoals = BgtAct.filter((goal: { field_3: string; }) =>
+  const matchingGoals = BgtAct.filter((goal: SharePointItem) =>
     String(goal.field_3 || '').replace(/^0+/, '').trim().toLowerCase() === aSkill.CleanTitle
   );
 
@@ -438,10 +439,10 @@ $(document)
 
   // Show initial loading for Modal
   $("#employeeModalBody").html("<p>Loading employee details...</p>");
-  this._ensureBootstrapScriptsLoaded()
+  webPart._ensureBootstrapScriptsLoaded()
     .then(() => {
       const bootstrap = (window as Window & { bootstrap?: BootstrapNamespace }).bootstrap;
-      const modalElement = this.domElement.querySelector('#employeeModal');
+      const modalElement = webPart.domElement.querySelector('#employeeModal');
 
       if (!bootstrap?.Modal || !modalElement) {
         return;
