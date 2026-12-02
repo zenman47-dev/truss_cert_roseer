@@ -300,7 +300,7 @@ console.log( "BudgetedActual Data:", BgtAct )
 
  // Normalize SkillsData by stripping leading zeros from Title
   interface ISkillData {
-    Title: string;
+    Title?: string;
     field_1?: string;
     [key: string]: unknown;
   }
@@ -309,10 +309,14 @@ console.log( "BudgetedActual Data:", BgtAct )
     CleanTitle: string;
   }
 
-  const CleanedSkillsData: ICleanedSkillData[] = SkillsData.map((skill: ISkillData): ICleanedSkillData => ({
-    ...skill,
-   CleanTitle: normalize(skill.Title)
-  }));
+  const CleanedSkillsData: ICleanedSkillData[] = SkillsData.map((skill: SharePointItem): ICleanedSkillData => {
+    const title = String((skill as ISkillData).Title || '').trim();
+    return {
+      ...(skill as ISkillData),
+      Title: title,
+      CleanTitle: normalize(title)
+    };
+  });
 
 
 
