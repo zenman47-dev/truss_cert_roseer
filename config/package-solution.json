@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "truss-cert-roseer-client-side-solution",
+    "id": "00584d5b-173a-4f78-8a29-e9281be657cb",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "OJT Truss Roster"
+      },
+      "longDescription": {
+        "default": "OJT Truss Roster "
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "truss-cert-roseer Feature",
+        "description": "The feature that activates elements of the truss-cert-roseer solution.",
+        "id": "d12e6483-8651-4e28-9383-a318b1471092",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/truss-cert-roseer.sppkg"
+  }
+}
